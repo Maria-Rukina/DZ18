@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="DZ18/DZ18.vcxproj" Id="8635b875-2f5f-4a9f-ab78-9b8ffb111cac" />
+</Solution>
