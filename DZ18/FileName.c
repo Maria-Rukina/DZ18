@@ -7,65 +7,79 @@
 #include <math.h>
 #define s 10
 
-struct cotr
+struct Sotrudnik
 {
-	char surname[10];
-	char name[10];
-	char otch[10];
-	char dol[10];
-	char pol[10];
+	char surname[s];
+	char name[s];
+	char otch[s];
+	char dol[s];
+	char pol;
 	int year;
 };
-
-//typedef struct cotr Cotr;
 
 int main()
 {
 	setlocale(LC_ALL, "Rus");
 
-	puts("Вариант 23 - сотрудники\n");
+	puts("Р’Р°СЂРёР°РЅС‚ 23 - СЃРѕС‚СЂСѓРґРЅРёРєРё\n");
 
 	int current_year;
 
 	int n;
-	printf("Введите количество сотрудников: ");
+	printf("Р’РІРµРґРёС‚Рµ РєРѕР»РёС‡РµСЃС‚РІРѕ СЃРѕС‚СЂСѓРґРЅРёРєРѕРІ: ");
 	scanf("%d", &n);
 
-	struct cotr* Sotr = malloc(n * sizeof(struct cotr));
+	struct Sotrudnik* sotr = (struct Sotrudnik*)malloc(n * sizeof(struct Sotrudnik));
 
-	printf("Введите сегодняшний год: ");
+	printf("Р’РІРµРґРёС‚Рµ СЃРµРіРѕРґРЅСЏС€РЅРёР№ РіРѕРґ: ");
 	scanf("%d", &current_year);
 
-	printf("Введите ФИО сотрудника, его должность, пол и год принятия на работу:\n");
-	for (int i = 0; i < s; i++)
+	printf("Р’РІРµРґРёС‚Рµ РґР°РЅРЅС‹Рµ Рѕ СЃРѕС‚СЂСѓРґРЅРёРєР°С‡:\n");
+	for (int i = 0; i < n; i++)
 	{
-		scanf("%10s", Sotr[i].surname);
+		printf("\nРЎРѕС‚СЂСѓРґРЅРёРє %d:\n", i + 1);
+
+		printf("Р¤Р°РјРёР»РёСЏ: ");
+		scanf("%10s", sotr[i].surname);
 		getchar();
 
-		scanf("%10s", Sotr[i].name);
+		printf("\nРРјСЏ: ");
+		scanf("%10s", sotr[i].name);
 		getchar();
 
-		scanf("%10s", Sotr[i].otch);
+		printf("\nРћС‚С‡РµСЃС‚РІРѕ: ");
+		scanf("%10s", sotr[i].otch);
 		getchar();
 
-		scanf("%10s", Sotr[i].dol);
+		printf("\nР”РѕР»Р¶РЅРѕСЃС‚СЊ: ");
+		scanf("%10s", sotr[i].dol);
 		getchar();
 
-		scanf("%10s", Sotr[i].pol);
+		printf("\nРџРѕР»(M/F): ");
+		scanf("%10s", sotr[i].pol);
 		getchar();
 
-		scanf("%d", Sotr[i].year);
+		printf("\nР“РѕРґ РЅР°С‘РјР°: ");
+		scanf("%d", sotr[i].year);
 	}
 
-	for (int i = 0; i < s; i++)
+	int found = 0;
+	for (int i = 0; i < n; i++)
 	{
-		if (current_year - Sotr[i].year >= 10)
+		int experiens = current_year - sotr[i].year;
+		if (experiens >= 10)
 		{
-			printf("Фамилия: %s\n", Sotr[i].surname);
-			printf("Имя: %s\n", Sotr[i].name);
-			printf("Отчество: %s\n", Sotr[i].otch);
-			printf("Должность: %s\n", Sotr[i].dol);
-			printf("Пол: %s\n", Sotr[i].pol);
+			found = 1;
+			printf("Р¤Р°РјРёР»РёСЏ: %s\n", sotr[i].surname);
+			printf("РРјСЏ: %s\n", sotr[i].name);
+			printf("РћС‚С‡РµСЃС‚РІРѕ: %s\n", sotr[i].otch);
+			printf("Р”РѕР»Р¶РЅРѕСЃС‚СЊ: %s\n", sotr[i].dol);
+			printf("РџРѕР»: %s\n", sotr[i].pol);
 		}
 	}
+
+	if (found == 0) printf("РќРµС‚ СЃРѕС‚СЂСѓРґРЅРёРєРѕРІ СЃРѕ СЃС‚Р°Р¶РµРј Р±РѕР»СЊС€Рµ 10 Р»РµС‚.");
+
+	free(sotr);
+	return 0;
 }
